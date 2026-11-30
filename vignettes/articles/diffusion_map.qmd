@@ -346,6 +346,11 @@ how uniformly the branches are sampled.
 
 ## Benchmarks
 
+::: {.callout-note}
+Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This
+gives an idea of speed on a decent, but older machine.
+:::
+
 ### Against destiny
 
 The most widely used R implementation of diffusion maps is

@@ -439,6 +439,11 @@ is the overall macrostructure in the data.
 
 ## Benchmarks
 
+::: {.callout-note}
+Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This
+gives an idea of speed on a decent, but older machine.
+:::
+
 ```{r}
 #| label: pacmap - benchmark
 #| eval: !expr requireNamespace("microbenchmark", quietly = TRUE)

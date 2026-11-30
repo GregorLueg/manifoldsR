@@ -243,7 +243,7 @@ new_evoc <- function(
 #' @examples
 #' d <- manifold_synthetic_data(type = "clusters", n_samples = 500L)
 #' res <- evoc(d$data, .verbose = FALSE)
-#' table(best_membership(res)$cluster)
+#' table(best_membership(res)$labels)
 #'
 #' @export
 best_membership <- function(x) {

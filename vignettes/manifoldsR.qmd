@@ -1,0 +1,85 @@
+---
+title: "Getting started with manifoldsR"
+date: last-modified
+date-format: YYYY-MM-DD
+vignette: >
+  %\VignetteIndexEntry{Getting started with manifoldsR}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: '#>'
+author:
+  - name: Gregor Lueg
+---
+
+manifoldsR gives R the embedding and clustering methods of the Rust crates
+[manifolds-rs](https://github.com/GregorLueg/manifolds-rs),
+[ann-search-rs](https://github.com/GregorLueg/ann-search-rs) and
+[evoc-rs](https://github.com/GregorLueg/evoc-rs). UMAP, t-SNE, PHATE, PaCMAP
+and friends all share one interface: a numeric matrix in, an embedding out.
+
+```{r}
+#| label: setup
+library(manifoldsR)
+```
+
+## Data
+
+`manifold_synthetic_data()` generates the toy data sets the tests use. Here,
+2,000 points spread across Gaussian clusters in 32 dimensions.
+
+```{r}
+#| label: data
+dat <- manifold_synthetic_data(type = "clusters", n_samples = 2000L)
+dim(dat$data)
+```
+
+## Embed
+
+```{r}
+#| label: umap
+emb <- umap(dat$data, .verbose = FALSE)
+
+plot(
+  emb,
+  col = dat$membership,
+  pch = 16,
+  cex = 0.4,
+  xlab = "UMAP1",
+  ylab = "UMAP2"
+)
+```
+
+## Reuse the kNN graph
+
+Every method starts with a kNN search. Build it once with
+`generate_knn_graph()` and hand it to as many methods as you like via
+`knn =`, so the search only runs once. Check each method's `knn` docs for how
+wide the graph needs to be: t-SNE and PHATE want more neighbours than UMAP.
+
+```{r}
+#| label: knn
+knn <- generate_knn_graph(dat$data, k = 15L, .verbose = FALSE)
+knn
+
+emb_umap <- umap(dat$data, knn = knn, .verbose = FALSE)
+emb_densmap <- densmap(dat$data, knn = knn, .verbose = FALSE)
+```
+
+## Cluster
+
+EVoC clusters straight off the same graph:
+
+```{r}
+#| label: evoc
+clusters <- evoc(dat$data, knn = knn, .verbose = FALSE)
+table(best_membership(clusters)$labels, dat$membership)
+```
+
+## Where next
+
+The [articles](https://gregorlueg.github.io/manifoldsR/articles/) on the
+package website go through each method in depth, with comparisons against
+`uwot`, `Rtsne`, `phateR` and friends.

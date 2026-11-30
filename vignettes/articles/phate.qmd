@@ -390,6 +390,11 @@ identified.
 
 ## Benchmarks
 
+::: {.callout-note}
+Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This
+gives an idea of speed on a decent, but older machine.
+:::
+
 Let's compare `manifoldsR` against `phateR` (the reference R implementation,
 itself a wrapper around the Python `phate` library) on the trajectory data.
 
