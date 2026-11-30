@@ -50,6 +50,8 @@ Depends:
     R (>= 4.2)
 Suggests:
     igraph,
+    knitr,
+    quarto,
     tinytest,
     zeallot
 Config/Needs/website:
@@ -68,4 +70,5 @@ Config/Needs/website:
     uwot
 URL: https://gregorlueg.github.io/manifoldsR/, https://github.com/GregorLueg/manifoldsR
 BugReports: https://github.com/GregorLueg/manifoldsR/issues
+VignetteBuilder: quarto
 Config/roxygen2/version: 8.1.1

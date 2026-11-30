@@ -30,16 +30,17 @@ articles:
   - title: "Vignettes"
     navbar: ~
     contents:
-      - knn_searches
-      - umap
-      - tsne
-      - density_preserving
-      - dreams
-      - phate
-      - pacmap
-      - fa2
-      - diffusion_map
-      - clustering
+      - manifoldsR
+      - articles/knn_searches
+      - articles/umap
+      - articles/tsne
+      - articles/density_preserving
+      - articles/dreams
+      - articles/phate
+      - articles/pacmap
+      - articles/fa2
+      - articles/diffusion_map
+      - articles/clustering
 
 reference:
   - title: "2D embedding methods"

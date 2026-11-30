@@ -1,6 +1,7 @@
 project:
   render:
     - "*.qmd"
+    - "articles/*.qmd"
 
 # Vignettes execute locally and the results are committed under
 # vignettes/_freeze/, so CI does not rerun every vignette on each push.

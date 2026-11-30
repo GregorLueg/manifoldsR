@@ -5,7 +5,11 @@
 ^src/rust/target$
 ^src/Makevars$
 ^src/Makevars\.win$
-^vignettes$
+^vignettes/articles$
+^vignettes/\.quarto$
+^vignettes/.*_files$
+^vignettes/_freeze$
+^vignettes/_quarto\.yaml$
 ^doc$
 ^Meta$
 ^_pkgdown\.yml$
