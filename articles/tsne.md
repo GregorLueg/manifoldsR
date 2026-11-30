@@ -466,6 +466,11 @@ values of 2 to 4 (pending your data set size.)
 
 ### Benchmarks
 
+> **Note**
+>
+> Vignettes were built locally on a MacBook Pro M1 Max, not on GH
+> runners. This gives an idea of speed on a decent, but older machine.
+
 Let’s compare the BH implementation in `manifoldsR` against `Rtsne` (the
 most widely used t-SNE implementation in R, itself a wrapper around the
 C++ BH t-SNE code). The `tsne` package (pure R, naive `O(N^2)`
@@ -507,15 +512,13 @@ microbenchmark::microbenchmark(
   },
   times = 1L
 )
+#> Warning in microbenchmark::microbenchmark(Rtsne = {: less accurate nanosecond
+#> times to avoid potential integer overflows
 #> Unit: seconds
-#>            expr       min        lq      mean    median        uq       max
-#>           Rtsne 10.868699 10.868699 10.868699 10.868699 10.868699 10.868699
-#>     manifold_bh  3.928298  3.928298  3.928298  3.928298  3.928298  3.928298
-#>  manifold_bh_qd  1.612674  1.612674  1.612674  1.612674  1.612674  1.612674
-#>  neval
-#>      1
-#>      1
-#>      1
+#>            expr      min       lq     mean   median       uq      max neval
+#>           Rtsne 7.311697 7.311697 7.311697 7.311697 7.311697 7.311697     1
+#>     manifold_bh 1.773327 1.773327 1.773327 1.773327 1.773327 1.773327     1
+#>  manifold_bh_qd 1.046854 1.046854 1.046854 1.046854 1.046854 1.046854     1
 ```
 
 The impact here is massive already. Let’s see what happens with both BH
@@ -569,11 +572,16 @@ microbenchmark::microbenchmark(
   times = 1L
 )
 #> Unit: seconds
-#>             expr      min       lq     mean   median       uq      max neval
-#>      manifold_bh 91.46928 91.46928 91.46928 91.46928 91.46928 91.46928     1
-#>   manifold_bh_qd 18.58583 18.58583 18.58583 18.58583 18.58583 18.58583     1
-#>     manifold_fft 23.06581 23.06581 23.06581 23.06581 23.06581 23.06581     1
-#>  manifold_fft_3k 19.54974 19.54974 19.54974 19.54974 19.54974 19.54974     1
+#>             expr       min        lq      mean    median        uq       max
+#>      manifold_bh 25.213231 25.213231 25.213231 25.213231 25.213231 25.213231
+#>   manifold_bh_qd  4.724965  4.724965  4.724965  4.724965  4.724965  4.724965
+#>     manifold_fft  6.508320  6.508320  6.508320  6.508320  6.508320  6.508320
+#>  manifold_fft_3k  5.222061  5.222061  5.222061  5.222061  5.222061  5.222061
+#>  neval
+#>      1
+#>      1
+#>      1
+#>      1
 ```
 
 The speed advantage of the Rust implementation comes from a combination

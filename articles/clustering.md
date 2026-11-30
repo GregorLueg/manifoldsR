@@ -312,7 +312,7 @@ the one to reach for.
 cat("Lloyd's k-means:\n")
 #> Lloyd's k-means:
 cat("  ARI:", calc_ari(cluster_data$membership, membership(km_full)), "\n")
-#>   ARI: 0.7085234
+#>   ARI: 0.7086227
 cat("  Effective clusters:", length(unique(membership(km_full))), "\n")
 #>   Effective clusters: 25
 cat(
@@ -323,7 +323,7 @@ cat(
   )$mean_silhouette,
   "\n"
 )
-#>   Silhouette: 0.4139893
+#>   Silhouette: 0.4140061
 
 cat("\ne-means:\n")
 #> 
@@ -443,7 +443,7 @@ evoc_res
 #> Evoc
 #>   layers:               2 
 #>   best layer:           2 
-#>   best persistence:     2607.747 
+#>   best persistence:     2607.223 
 #>   knn:                  not stored
 ```
 
@@ -454,7 +454,7 @@ evoc_best <- best_membership(evoc_res)
 cat("Selected layer:", evoc_best$layer, "\n")
 #> Selected layer: 2
 cat("Persistence score:", round(evoc_best$persistence, 4), "\n")
-#> Persistence score: 2607.747
+#> Persistence score: 2607.223
 cat(
   "Clusters found:",
   length(unique(evoc_best$labels[evoc_best$labels != -1L])),

@@ -37,6 +37,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/manifoldsR.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="active nav-item dropdown">
@@ -79,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using PaCMAP</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-24</p>
+      <p class="date">2026-11-30</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/pacmap.qmd" class="external-link"><code>vignettes/pacmap.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/pacmap.qmd" class="external-link"><code>vignettes/articles/pacmap.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -484,6 +485,12 @@
 <p>We can appreciate that the points are now all squashed into single points. This is the overall macrostructure in the data.</p>
 </section><section class="level2"><h3 id="benchmarks">Benchmarks<a class="anchor" aria-label="anchor" href="#benchmarks"></a>
 </h3>
+<div>
+<blockquote>
+<p><strong>Note</strong></p>
+<p>Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This gives an idea of speed on a decent, but older machine.</p>
+</blockquote>
+</div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">benchmark_data</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/manifold_synthetic_data.html">manifold_synthetic_data</a></span><span class="op">(</span></span>
@@ -509,13 +516,15 @@
 <span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">3L</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in microbenchmark::microbenchmark(manifold_umap = {: less accurate</span></span>
+<span><span class="co">#&gt; nanosecond times to avoid potential integer overflows</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
-<span><span class="co">#&gt;             expr       min        lq      mean    median        uq       max</span></span>
-<span><span class="co">#&gt;    manifold_umap 1435.1626 1435.8305 1438.0866 1436.4985 1439.5487 1442.5988</span></span>
-<span><span class="co">#&gt;  manifold_pacmap  489.6229  491.1113  491.9573  492.5996  493.1244  493.6492</span></span>
-<span><span class="co">#&gt;  neval</span></span>
-<span><span class="co">#&gt;      3</span></span>
-<span><span class="co">#&gt;      3</span></span></code></pre></div>
+<span><span class="co">#&gt;             expr      min       lq     mean   median       uq      max neval</span></span>
+<span><span class="co">#&gt;    manifold_umap 431.0772 436.8415 440.1295 442.6058 444.6556 446.7055     3</span></span>
+<span><span class="co">#&gt;  manifold_pacmap 173.9652 176.0795 179.3040 178.1939 181.9734 185.7530     3</span></span>
+<span><span class="co">#&gt;  cld</span></span>
+<span><span class="co">#&gt;   a </span></span>
+<span><span class="co">#&gt;    b</span></span></code></pre></div>
 </div>
 <p>PaCMAP is generally slower than UMAP on the same data since it processes all pairs every epoch rather than sampling. The three-phase schedule with 450 epochs (vs UMAP’s 200 to 500) compounds this. For most datasets up to ~50k samples this is not a concern in practice, but on very large data the difference becomes noticeable.</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">

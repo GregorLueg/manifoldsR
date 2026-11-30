@@ -37,6 +37,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/manifoldsR.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="active nav-item dropdown">
@@ -79,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using PHATE</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-24</p>
+      <p class="date">2026-11-30</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/phate.qmd" class="external-link"><code>vignettes/phate.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/phate.qmd" class="external-link"><code>vignettes/articles/phate.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -430,6 +431,12 @@
 <p>We can observe some differences here, but the overall trajectory is correctly identified.</p>
 </section><section class="level2"><h3 id="benchmarks">Benchmarks<a class="anchor" aria-label="anchor" href="#benchmarks"></a>
 </h3>
+<div>
+<blockquote>
+<p><strong>Note</strong></p>
+<p>Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This gives an idea of speed on a decent, but older machine.</p>
+</blockquote>
+</div>
 <p>Let’s compare <code>manifoldsR</code> against <code>phateR</code> (the reference R implementation, itself a wrapper around the Python <code>phate</code> library) on the trajectory data.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb11"><pre class="downlit sourceCode r">
@@ -454,18 +461,7 @@
 <span>  <span class="kw">if</span> <span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">missing_pkgs</span><span class="op">)</span> <span class="op">&gt;</span> <span class="fl">0L</span><span class="op">)</span> <span class="op">{</span></span>
 <span>    <span class="fu">reticulate</span><span class="fu">::</span><span class="fu"><a href="https://rstudio.github.io/reticulate/reference/virtualenv-tools.html" class="external-link">virtualenv_install</a></span><span class="op">(</span><span class="va">env_name</span>, packages <span class="op">=</span> <span class="va">py_pkgs</span><span class="op">)</span></span>
 <span>  <span class="op">}</span></span>
-<span><span class="op">}</span><span class="op">)</span></span>
-<span><span class="co">#&gt; Using Python: /usr/bin/python3.14</span></span>
-<span><span class="co">#&gt; Creating virtual environment 'r-manifolds' ...</span></span>
-<span><span class="co">#&gt; + /usr/bin/python3.14 -m venv /home/runner/.virtualenvs/r-manifolds</span></span>
-<span><span class="co">#&gt; Done!</span></span>
-<span><span class="co">#&gt; Installing packages: pip, wheel, setuptools</span></span>
-<span><span class="co">#&gt; + /home/runner/.virtualenvs/r-manifolds/bin/python -m pip install --upgrade pip wheel setuptools</span></span>
-<span><span class="co">#&gt; Installing packages: numpy</span></span>
-<span><span class="co">#&gt; + /home/runner/.virtualenvs/r-manifolds/bin/python -m pip install --upgrade --no-user numpy</span></span>
-<span><span class="co">#&gt; Virtual environment 'r-manifolds' successfully created.</span></span>
-<span><span class="co">#&gt; Using virtual environment 'r-manifolds' ...</span></span>
-<span><span class="co">#&gt; + /home/runner/.virtualenvs/r-manifolds/bin/python -m pip install --upgrade --no-user phate umap-learn numpy scipy</span></span></code></pre></div>
+<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb12"><pre class="downlit sourceCode r">
@@ -493,13 +489,13 @@
 <span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in microbenchmark::microbenchmark(phateR = {: less accurate nanosecond</span></span>
+<span><span class="co">#&gt; times to avoid potential integer overflows</span></span>
+<span><span class="co">#&gt;     SGD-MDS may not have converged: stress changed by 1.7% in final iterations. Consider increasing n_iter or adjusting learning_rate.</span></span>
 <span><span class="co">#&gt; Unit: seconds</span></span>
-<span><span class="co">#&gt;            expr       min        lq      mean    median        uq       max</span></span>
-<span><span class="co">#&gt;          phateR 10.099881 10.099881 10.099881 10.099881 10.099881 10.099881</span></span>
-<span><span class="co">#&gt;  manifold_phate  4.123788  4.123788  4.123788  4.123788  4.123788  4.123788</span></span>
-<span><span class="co">#&gt;  neval</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span></code></pre></div>
+<span><span class="co">#&gt;            expr      min       lq     mean   median       uq      max neval</span></span>
+<span><span class="co">#&gt;          phateR 6.560963 6.560963 6.560963 6.560963 6.560963 6.560963     1</span></span>
+<span><span class="co">#&gt;  manifold_phate 1.720490 1.720490 1.720490 1.720490 1.720490 1.720490     1</span></span></code></pre></div>
 </div>
 <p>And on a larger data set with additionally the random landmark version</p>
 <div class="cell">
@@ -538,16 +534,16 @@
 <span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt;     SGD-MDS may not have converged: stress changed by -2.6% in final iterations. Consider increasing n_iter or adjusting learning_rate.</span></span>
+<span><span class="co">#&gt;     SGD-MDS may not have converged: stress changed by 1.3% in final iterations. Consider increasing n_iter or adjusting learning_rate.</span></span>
 <span><span class="co">#&gt; Unit: seconds</span></span>
 <span><span class="co">#&gt;                     expr       min        lq      mean    median        uq</span></span>
-<span><span class="co">#&gt;                   phateR 46.493901 46.493901 46.493901 46.493901 46.493901</span></span>
-<span><span class="co">#&gt;  manifold_phate_spectral 10.872636 10.872636 10.872636 10.872636 10.872636</span></span>
-<span><span class="co">#&gt;    manifold_phate_random  5.260251  5.260251  5.260251  5.260251  5.260251</span></span>
+<span><span class="co">#&gt;                   phateR 20.142628 20.142628 20.142628 20.142628 20.142628</span></span>
+<span><span class="co">#&gt;  manifold_phate_spectral  4.151307  4.151307  4.151307  4.151307  4.151307</span></span>
+<span><span class="co">#&gt;    manifold_phate_random  2.114718  2.114718  2.114718  2.114718  2.114718</span></span>
 <span><span class="co">#&gt;        max neval</span></span>
-<span><span class="co">#&gt;  46.493901     1</span></span>
-<span><span class="co">#&gt;  10.872636     1</span></span>
-<span><span class="co">#&gt;   5.260251     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  20.142628     1</span></span>
+<span><span class="co">#&gt;   4.151307     1</span></span>
+<span><span class="co">#&gt;   2.114718     1</span></span></code></pre></div>
 </div>
 <p>As with t-SNE and UMAP, the speed advantage of the Rust implementation comes from the entire pipeline (kNN construction, kernel computation, diffusion and MDS) running within the Rust kernel without round-tripping through Python in this case. Usually, the differences become more pronounced with larger data sets.</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">

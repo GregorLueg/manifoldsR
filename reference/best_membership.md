@@ -29,6 +29,8 @@ strengths), `layer` (which layer index was selected), and `persistence`
 ``` r
 d <- manifold_synthetic_data(type = "clusters", n_samples = 500L)
 res <- evoc(d$data, .verbose = FALSE)
-table(best_membership(res)$cluster)
-#> < table of extent 0 >
+table(best_membership(res)$labels)
+#> 
+#>  0  1  2  3  4  5  6  7  8  9 10 11 12 13 14 
+#> 38 31 23 33 35 55 35 48 14 56 29 33 18 36 16 
 ```

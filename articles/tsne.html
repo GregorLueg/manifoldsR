@@ -37,6 +37,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/manifoldsR.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="active nav-item dropdown">
@@ -79,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using t-SNE</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-24</p>
+      <p class="date">2026-11-30</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/tsne.qmd" class="external-link"><code>vignettes/tsne.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/tsne.qmd" class="external-link"><code>vignettes/articles/tsne.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -484,6 +485,12 @@
 <p><strong>Important note:</strong> On large data sets (and the effect grows with N) you may observe that the clusters do not separate into distinct islands but instead relax into a single, gapless disc tiled into Voronoi-like cells, with clusters meeting along shared boundaries rather than separated by empty space. This is not a convergence failure: the optimiser has reached the equilibrium implied by its parameters. It arises because the main optimisation phase runs at an exaggeration of 1, and at high point density the attraction-repulsion balance at that setting is a space-filling layout. If you observe this set <code>late_exag_factor</code> to values of 2 to 4 (pending your data set size.)</p>
 </section></section><section class="level2"><h3 id="benchmarks">Benchmarks<a class="anchor" aria-label="anchor" href="#benchmarks"></a>
 </h3>
+<div>
+<blockquote>
+<p><strong>Note</strong></p>
+<p>Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This gives an idea of speed on a decent, but older machine.</p>
+</blockquote>
+</div>
 <p>Let’s compare the BH implementation in <code>manifoldsR</code> against <code>Rtsne</code> (the most widely used t-SNE implementation in R, itself a wrapper around the C++ BH t-SNE code). The <code>tsne</code> package (pure R, naive <code>O(N^2)</code> implementation) is just too slow to be worth comparing here…</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb14"><pre class="downlit sourceCode r">
@@ -521,15 +528,13 @@
 <span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in microbenchmark::microbenchmark(Rtsne = {: less accurate nanosecond</span></span>
+<span><span class="co">#&gt; times to avoid potential integer overflows</span></span>
 <span><span class="co">#&gt; Unit: seconds</span></span>
-<span><span class="co">#&gt;            expr       min        lq      mean    median        uq       max</span></span>
-<span><span class="co">#&gt;           Rtsne 10.868699 10.868699 10.868699 10.868699 10.868699 10.868699</span></span>
-<span><span class="co">#&gt;     manifold_bh  3.928298  3.928298  3.928298  3.928298  3.928298  3.928298</span></span>
-<span><span class="co">#&gt;  manifold_bh_qd  1.612674  1.612674  1.612674  1.612674  1.612674  1.612674</span></span>
-<span><span class="co">#&gt;  neval</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span></code></pre></div>
+<span><span class="co">#&gt;            expr      min       lq     mean   median       uq      max neval</span></span>
+<span><span class="co">#&gt;           Rtsne 7.311697 7.311697 7.311697 7.311697 7.311697 7.311697     1</span></span>
+<span><span class="co">#&gt;     manifold_bh 1.773327 1.773327 1.773327 1.773327 1.773327 1.773327     1</span></span>
+<span><span class="co">#&gt;  manifold_bh_qd 1.046854 1.046854 1.046854 1.046854 1.046854 1.046854     1</span></span></code></pre></div>
 </div>
 <p>The impact here is massive already. Let’s see what happens with both BH and both FFT versions? (To note, FFT’s advantage becomes larger the bigger the data set due to its near <code>O(N)</code> complexity.)</p>
 <div class="cell">
@@ -579,11 +584,16 @@
 <span>  times <span class="op">=</span> <span class="fl">1L</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: seconds</span></span>
-<span><span class="co">#&gt;             expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;      manifold_bh 91.46928 91.46928 91.46928 91.46928 91.46928 91.46928     1</span></span>
-<span><span class="co">#&gt;   manifold_bh_qd 18.58583 18.58583 18.58583 18.58583 18.58583 18.58583     1</span></span>
-<span><span class="co">#&gt;     manifold_fft 23.06581 23.06581 23.06581 23.06581 23.06581 23.06581     1</span></span>
-<span><span class="co">#&gt;  manifold_fft_3k 19.54974 19.54974 19.54974 19.54974 19.54974 19.54974     1</span></span></code></pre></div>
+<span><span class="co">#&gt;             expr       min        lq      mean    median        uq       max</span></span>
+<span><span class="co">#&gt;      manifold_bh 25.213231 25.213231 25.213231 25.213231 25.213231 25.213231</span></span>
+<span><span class="co">#&gt;   manifold_bh_qd  4.724965  4.724965  4.724965  4.724965  4.724965  4.724965</span></span>
+<span><span class="co">#&gt;     manifold_fft  6.508320  6.508320  6.508320  6.508320  6.508320  6.508320</span></span>
+<span><span class="co">#&gt;  manifold_fft_3k  5.222061  5.222061  5.222061  5.222061  5.222061  5.222061</span></span>
+<span><span class="co">#&gt;  neval</span></span>
+<span><span class="co">#&gt;      1</span></span>
+<span><span class="co">#&gt;      1</span></span>
+<span><span class="co">#&gt;      1</span></span>
+<span><span class="co">#&gt;      1</span></span></code></pre></div>
 </div>
 <p>The speed advantage of the Rust implementation comes from a combination of optimised memory layout, aggressive inlining, and the fact that the entire pipeline (kNN construction, probability computation and gradient descent) runs within the Rust kernel without round-tripping through R. If you like tSNE, but thought it’s too slow… we got you.</p>
 </section></section><script id="quarto-html-after-body" type="application/javascript">

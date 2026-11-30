@@ -521,6 +521,11 @@ umap-learn.
 
 ### Benchmarks
 
+> **Note**
+>
+> Vignettes were built locally on a MacBook Pro M1 Max, not on GH
+> runners. This gives an idea of speed on a decent, but older machine.
+
 How does this compare against other UMAP implementations? Let’s do a
 benchmark:
 
@@ -608,19 +613,21 @@ microbenchmark::microbenchmark(
   },
   times = 1L # single comparison for speed
 )
+#> Warning in microbenchmark::microbenchmark(umap = {: less accurate nanosecond
+#> times to avoid potential integer overflows
 #> Unit: milliseconds
 #>             expr        min         lq       mean     median         uq
-#>             umap 21183.8543 21183.8543 21183.8543 21183.8543 21183.8543
-#>  umap_reticulate 28929.1161 28929.1161 28929.1161 28929.1161 28929.1161
-#>             uwot  6081.3642  6081.3642  6081.3642  6081.3642  6081.3642
-#>          uwot_v2  2941.2551  2941.2551  2941.2551  2941.2551  2941.2551
-#>    manifold_umap   726.1105   726.1105   726.1105   726.1105   726.1105
+#>             umap 12082.4779 12082.4779 12082.4779 12082.4779 12082.4779
+#>  umap_reticulate 13881.0682 13881.0682 13881.0682 13881.0682 13881.0682
+#>             uwot  4734.7588  4734.7588  4734.7588  4734.7588  4734.7588
+#>          uwot_v2  1094.7790  1094.7790  1094.7790  1094.7790  1094.7790
+#>    manifold_umap   258.6964   258.6964   258.6964   258.6964   258.6964
 #>         max neval
-#>  21183.8543     1
-#>  28929.1161     1
-#>   6081.3642     1
-#>   2941.2551     1
-#>    726.1105     1
+#>  12082.4779     1
+#>  13881.0682     1
+#>   4734.7588     1
+#>   1094.7790     1
+#>    258.6964     1
 ```
 
 The standard R version is slow (as expected). The Python version (with
@@ -718,22 +725,22 @@ microbenchmark::microbenchmark(
   times = 1L # single comparison for speed
 )
 #> Unit: seconds
-#>                    expr       min        lq      mean    median        uq
-#>                 uwot_v2 20.926223 20.926223 20.926223 20.926223 20.926223
-#>  manifold_adam_parallel  8.006081  8.006081  8.006081  8.006081  8.006081
-#>         umap_learn_adam 24.787822 24.787822 24.787822 24.787822 24.787822
-#>       manifold_adam_v06 45.530757 45.530757 45.530757 45.530757 45.530757
-#>                uwot_sgd 14.121128 14.121128 14.121128 14.121128 14.121128
-#>          umap_learn_sgd 10.673991 10.673991 10.673991 10.673991 10.673991
-#>   manifold_sgd_parallel  5.969445  5.969445  5.969445  5.969445  5.969445
-#>        max neval
-#>  20.926223     1
-#>   8.006081     1
-#>  24.787822     1
-#>  45.530757     1
-#>  14.121128     1
-#>  10.673991     1
-#>   5.969445     1
+#>                    expr      min       lq     mean   median       uq      max
+#>                 uwot_v2 6.147506 6.147506 6.147506 6.147506 6.147506 6.147506
+#>  manifold_adam_parallel 1.773753 1.773753 1.773753 1.773753 1.773753 1.773753
+#>         umap_learn_adam 3.736136 3.736136 3.736136 3.736136 3.736136 3.736136
+#>       manifold_adam_v06 2.465061 2.465061 2.465061 2.465061 2.465061 2.465061
+#>                uwot_sgd 5.979884 5.979884 5.979884 5.979884 5.979884 5.979884
+#>          umap_learn_sgd 4.437690 4.437690 4.437690 4.437690 4.437690 4.437690
+#>   manifold_sgd_parallel 1.474250 1.474250 1.474250 1.474250 1.474250 1.474250
+#>  neval
+#>      1
+#>      1
+#>      1
+#>      1
+#>      1
+#>      1
+#>      1
 ```
 
 Optimised memory layouts, aggressive in-lining, heavy parallelism and

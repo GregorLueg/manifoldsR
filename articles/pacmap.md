@@ -460,6 +460,11 @@ points. This is the overall macrostructure in the data.
 
 ### Benchmarks
 
+> **Note**
+>
+> Vignettes were built locally on a MacBook Pro M1 Max, not on GH
+> runners. This gives an idea of speed on a decent, but older machine.
+
 ``` r
 
 benchmark_data <- manifold_synthetic_data(
@@ -485,13 +490,15 @@ microbenchmark::microbenchmark(
   },
   times = 3L
 )
+#> Warning in microbenchmark::microbenchmark(manifold_umap = {: less accurate
+#> nanosecond times to avoid potential integer overflows
 #> Unit: milliseconds
-#>             expr       min        lq      mean    median        uq       max
-#>    manifold_umap 1435.1626 1435.8305 1438.0866 1436.4985 1439.5487 1442.5988
-#>  manifold_pacmap  489.6229  491.1113  491.9573  492.5996  493.1244  493.6492
-#>  neval
-#>      3
-#>      3
+#>             expr      min       lq     mean   median       uq      max neval
+#>    manifold_umap 431.0772 436.8415 440.1295 442.6058 444.6556 446.7055     3
+#>  manifold_pacmap 173.9652 176.0795 179.3040 178.1939 181.9734 185.7530     3
+#>  cld
+#>   a 
+#>    b
 ```
 
 PaCMAP is generally slower than UMAP on the same data since it processes

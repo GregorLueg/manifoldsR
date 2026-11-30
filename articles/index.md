@@ -2,6 +2,8 @@
 
 ### Vignettes
 
+- [Getting started with
+  manifoldsR](https://gregorlueg.github.io/manifoldsR/articles/manifoldsR.md):
 - [Nearest neighbour
   searches](https://gregorlueg.github.io/manifoldsR/articles/knn_searches.md):
 - [Using

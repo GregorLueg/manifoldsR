@@ -357,6 +357,11 @@ differences in how uniformly the branches are sampled.
 
 ### Benchmarks
 
+> **Note**
+>
+> Vignettes were built locally on a MacBook Pro M1 Max, not on GH
+> runners. This gives an idea of speed on a decent, but older machine.
+
 #### Against destiny
 
 The most widely used R implementation of diffusion maps is
@@ -432,12 +437,9 @@ microbenchmark::microbenchmark(
   times = 1L
 )
 #> Unit: milliseconds
-#>        expr        min         lq       mean     median         uq        max
-#>     destiny 28092.6916 28092.6916 28092.6916 28092.6916 28092.6916 28092.6916
-#>  manifoldsR   592.7372   592.7372   592.7372   592.7372   592.7372   592.7372
-#>  neval
-#>      1
-#>      1
+#>        expr       min        lq      mean    median        uq       max neval
+#>     destiny 9702.1298 9702.1298 9702.1298 9702.1298 9702.1298 9702.1298     1
+#>  manifoldsR  196.2598  196.2598  196.2598  196.2598  196.2598  196.2598     1
 ```
 
 As elsewhere in `manifoldsR`, the whole pipeline (kNN, kernel, choosing
@@ -482,11 +484,15 @@ microbenchmark::microbenchmark(
   },
   times = 1L
 )
-#> Unit: seconds
-#>                expr      min       lq     mean   median       uq      max neval
-#>       full_operator 1.461624 1.461624 1.461624 1.461624 1.461624 1.461624     1
-#>  landmarks_spectral 3.247042 3.247042 3.247042 3.247042 3.247042 3.247042     1
-#>    landmarks_random 1.604621 1.604621 1.604621 1.604621 1.604621 1.604621     1
+#> Unit: milliseconds
+#>                expr       min        lq      mean    median        uq       max
+#>       full_operator  464.2636  464.2636  464.2636  464.2636  464.2636  464.2636
+#>  landmarks_spectral 1316.8816 1316.8816 1316.8816 1316.8816 1316.8816 1316.8816
+#>    landmarks_random  730.2522  730.2522  730.2522  730.2522  730.2522  730.2522
+#>  neval
+#>      1
+#>      1
+#>      1
 ```
 
 The landmark path pays a fixed cost for choosing t on the dense landmark

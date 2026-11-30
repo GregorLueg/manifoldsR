@@ -130,6 +130,11 @@ samples, some of the other methods will shine.
 
 #### Speed
 
+> **Note**
+>
+> Vignettes were built locally on a MacBook Pro M1 Max, not on GH
+> runners. This gives an idea of speed on a decent, but older machine.
+
 Let’s just have a look on how the different kNN methods perform on
 different sizes.
 
@@ -200,15 +205,17 @@ microbenchmark::microbenchmark(
   },
   times = 1L # single comparison for speed
 )
+#> Warning in microbenchmark::microbenchmark(exhaustive = {: less accurate
+#> nanosecond times to avoid potential integer overflows
 #> Unit: milliseconds
 #>        expr       min        lq      mean    median        uq       max neval
-#>  exhaustive  3.523112  3.523112  3.523112  3.523112  3.523112  3.523112     1
-#>       kmknn  7.421808  7.421808  7.421808  7.421808  7.421808  7.421808     1
-#>       annoy 26.348932 26.348932 26.348932 26.348932 26.348932 26.348932     1
-#>        hnsw 27.735984 27.735984 27.735984 27.735984 27.735984 27.735984     1
-#>    balltree  3.037835  3.037835  3.037835  3.037835  3.037835  3.037835     1
-#>   nndescent  5.983470  5.983470  5.983470  5.983470  5.983470  5.983470     1
-#>         ivf  7.208550  7.208550  7.208550  7.208550  7.208550  7.208550     1
+#>  exhaustive  1.471900  1.471900  1.471900  1.471900  1.471900  1.471900     1
+#>       kmknn 13.231643 13.231643 13.231643 13.231643 13.231643 13.231643     1
+#>       annoy  7.560851  7.560851  7.560851  7.560851  7.560851  7.560851     1
+#>        hnsw  8.500366  8.500366  8.500366  8.500366  8.500366  8.500366     1
+#>    balltree  1.759269  1.759269  1.759269  1.759269  1.759269  1.759269     1
+#>   nndescent  5.163089  5.163089  5.163089  5.163089  5.163089  5.163089     1
+#>         ivf 12.535463 12.535463 12.535463 12.535463 12.535463 12.535463     1
 ```
 
 On small datasets, the exhaustive search beats everything. We need to
@@ -285,14 +292,14 @@ microbenchmark::microbenchmark(
   times = 1L # single comparison for speed
 )
 #> Unit: milliseconds
-#>        expr       min        lq      mean    median        uq       max neval
-#>  exhaustive 2996.0426 2996.0426 2996.0426 2996.0426 2996.0426 2996.0426     1
-#>       kmknn  453.9378  453.9378  453.9378  453.9378  453.9378  453.9378     1
-#>       annoy 3118.7027 3118.7027 3118.7027 3118.7027 3118.7027 3118.7027     1
-#>        hnsw 3206.4852 3206.4852 3206.4852 3206.4852 3206.4852 3206.4852     1
-#>    balltree  863.7605  863.7605  863.7605  863.7605  863.7605  863.7605     1
-#>   nndescent  365.1473  365.1473  365.1473  365.1473  365.1473  365.1473     1
-#>         ivf  480.9379  480.9379  480.9379  480.9379  480.9379  480.9379     1
+#>        expr      min       lq     mean   median       uq      max neval
+#>  exhaustive 528.6729 528.6729 528.6729 528.6729 528.6729 528.6729     1
+#>       kmknn 140.6889 140.6889 140.6889 140.6889 140.6889 140.6889     1
+#>       annoy 723.0372 723.0372 723.0372 723.0372 723.0372 723.0372     1
+#>        hnsw 793.4261 793.4261 793.4261 793.4261 793.4261 793.4261     1
+#>    balltree 199.9731 199.9731 199.9731 199.9731 199.9731 199.9731     1
+#>   nndescent 111.8500 111.8500 111.8500 111.8500 111.8500 111.8500     1
+#>         ivf 173.2884 173.2884 173.2884 173.2884 173.2884 173.2884     1
 ```
 
 We start observing the first pattern, that the approximate nearest
@@ -368,22 +375,14 @@ microbenchmark::microbenchmark(
   times = 1L # single comparison for speed
 )
 #> Unit: milliseconds
-#>        expr        min         lq       mean     median         uq        max
-#>  exhaustive 11477.3295 11477.3295 11477.3295 11477.3295 11477.3295 11477.3295
-#>       kmknn  1301.7965  1301.7965  1301.7965  1301.7965  1301.7965  1301.7965
-#>       annoy  8599.5734  8599.5734  8599.5734  8599.5734  8599.5734  8599.5734
-#>        hnsw  8014.4449  8014.4449  8014.4449  8014.4449  8014.4449  8014.4449
-#>    balltree  3154.6972  3154.6972  3154.6972  3154.6972  3154.6972  3154.6972
-#>   nndescent   826.2115   826.2115   826.2115   826.2115   826.2115   826.2115
-#>         ivf  1150.6384  1150.6384  1150.6384  1150.6384  1150.6384  1150.6384
-#>  neval
-#>      1
-#>      1
-#>      1
-#>      1
-#>      1
-#>      1
-#>      1
+#>        expr       min        lq      mean    median        uq       max neval
+#>  exhaustive 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179     1
+#>       kmknn  359.9743  359.9743  359.9743  359.9743  359.9743  359.9743     1
+#>       annoy 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793     1
+#>        hnsw 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684     1
+#>    balltree  682.7617  682.7617  682.7617  682.7617  682.7617  682.7617     1
+#>   nndescent  243.1813  243.1813  243.1813  243.1813  243.1813  243.1813     1
+#>         ivf  340.3645  340.3645  340.3645  340.3645  340.3645  340.3645     1
 ```
 
 #### Precision
@@ -451,11 +450,11 @@ knitr::kable(
 
 | Method    | Recall@k | Mean distance ratio |
 |:----------|---------:|--------------------:|
-| hnsw      |   0.9998 |              1.0000 |
+| hnsw      |   0.9999 |              1.0000 |
 | annoy     |   1.0000 |              1.0000 |
 | nndescent |   0.9653 |              1.0011 |
 | balltree  |   0.9942 |              1.0002 |
-| ivf       |   0.9976 |              1.0001 |
+| ivf       |   0.9965 |              1.0001 |
 | kmknn     |   1.0000 |              1.0000 |
 
 NNDescent has the lowest recall here, but the distance ratio tells the

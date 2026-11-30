@@ -379,6 +379,8 @@ Everything rusty - only use this if you know what you are doing…
 
 ### Vignettes
 
+- [Getting started with
+  manifoldsR](https://gregorlueg.github.io/manifoldsR/articles/manifoldsR.md):
 - [Nearest neighbour
   searches](https://gregorlueg.github.io/manifoldsR/articles/knn_searches.md):
 - [Using

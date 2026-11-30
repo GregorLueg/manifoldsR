@@ -402,6 +402,11 @@ correctly identified.
 
 ### Benchmarks
 
+> **Note**
+>
+> Vignettes were built locally on a MacBook Pro M1 Max, not on GH
+> runners. This gives an idea of speed on a decent, but older machine.
+
 Let’s compare `manifoldsR` against `phateR` (the reference R
 implementation, itself a wrapper around the Python `phate` library) on
 the trajectory data.
@@ -430,17 +435,6 @@ local({
     reticulate::virtualenv_install(env_name, packages = py_pkgs)
   }
 })
-#> Using Python: /usr/bin/python3.14
-#> Creating virtual environment 'r-manifolds' ...
-#> + /usr/bin/python3.14 -m venv /home/runner/.virtualenvs/r-manifolds
-#> Done!
-#> Installing packages: pip, wheel, setuptools
-#> + /home/runner/.virtualenvs/r-manifolds/bin/python -m pip install --upgrade pip wheel setuptools
-#> Installing packages: numpy
-#> + /home/runner/.virtualenvs/r-manifolds/bin/python -m pip install --upgrade --no-user numpy
-#> Virtual environment 'r-manifolds' successfully created.
-#> Using virtual environment 'r-manifolds' ...
-#> + /home/runner/.virtualenvs/r-manifolds/bin/python -m pip install --upgrade --no-user phate umap-learn numpy scipy
 ```
 
 ``` r
@@ -469,13 +463,13 @@ microbenchmark::microbenchmark(
   },
   times = 1L
 )
+#> Warning in microbenchmark::microbenchmark(phateR = {: less accurate nanosecond
+#> times to avoid potential integer overflows
+#>     SGD-MDS may not have converged: stress changed by 1.7% in final iterations. Consider increasing n_iter or adjusting learning_rate.
 #> Unit: seconds
-#>            expr       min        lq      mean    median        uq       max
-#>          phateR 10.099881 10.099881 10.099881 10.099881 10.099881 10.099881
-#>  manifold_phate  4.123788  4.123788  4.123788  4.123788  4.123788  4.123788
-#>  neval
-#>      1
-#>      1
+#>            expr      min       lq     mean   median       uq      max neval
+#>          phateR 6.560963 6.560963 6.560963 6.560963 6.560963 6.560963     1
+#>  manifold_phate 1.720490 1.720490 1.720490 1.720490 1.720490 1.720490     1
 ```
 
 And on a larger data set with additionally the random landmark version
@@ -516,16 +510,16 @@ microbenchmark::microbenchmark(
   },
   times = 1L
 )
-#>     SGD-MDS may not have converged: stress changed by -2.6% in final iterations. Consider increasing n_iter or adjusting learning_rate.
+#>     SGD-MDS may not have converged: stress changed by 1.3% in final iterations. Consider increasing n_iter or adjusting learning_rate.
 #> Unit: seconds
 #>                     expr       min        lq      mean    median        uq
-#>                   phateR 46.493901 46.493901 46.493901 46.493901 46.493901
-#>  manifold_phate_spectral 10.872636 10.872636 10.872636 10.872636 10.872636
-#>    manifold_phate_random  5.260251  5.260251  5.260251  5.260251  5.260251
+#>                   phateR 20.142628 20.142628 20.142628 20.142628 20.142628
+#>  manifold_phate_spectral  4.151307  4.151307  4.151307  4.151307  4.151307
+#>    manifold_phate_random  2.114718  2.114718  2.114718  2.114718  2.114718
 #>        max neval
-#>  46.493901     1
-#>  10.872636     1
-#>   5.260251     1
+#>  20.142628     1
+#>   4.151307     1
+#>   2.114718     1
 ```
 
 As with t-SNE and UMAP, the speed advantage of the Rust implementation

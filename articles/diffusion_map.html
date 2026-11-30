@@ -37,6 +37,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/manifoldsR.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="active nav-item dropdown">
@@ -79,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Using diffusion maps</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-24</p>
+      <p class="date">2026-11-30</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/diffusion_map.qmd" class="external-link"><code>vignettes/diffusion_map.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/diffusion_map.qmd" class="external-link"><code>vignettes/articles/diffusion_map.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -374,6 +375,12 @@
 <p>The trajectory topology is recovered in both cases, with minor differences in how uniformly the branches are sampled.</p>
 </section><section class="level2"><h3 id="benchmarks">Benchmarks<a class="anchor" aria-label="anchor" href="#benchmarks"></a>
 </h3>
+<div>
+<blockquote>
+<p><strong>Note</strong></p>
+<p>Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This gives an idea of speed on a decent, but older machine.</p>
+</blockquote>
+</div>
 <section class="level3"><h4 id="against-destiny">Against destiny<a class="anchor" aria-label="anchor" href="#against-destiny"></a>
 </h4>
 <p>The most widely used R implementation of diffusion maps is <a href="https://bioconductor.org/packages/destiny/" class="external-link"><code>destiny</code></a> (Bioconductor), which implements the Haghverdi et al. variant aimed at single-cell data. Its defaults line up with ours: a local (adaptive) Gaussian kernel and density normalisation, which corresponds to <code>alpha_norm = 1</code>. We match <code>k</code> and ask destiny for two eigenvectors only, and skip its diffusion pseudotime step.</p>
@@ -442,12 +449,9 @@
 <span>  times <span class="op">=</span> <span class="fl">1L</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
-<span><span class="co">#&gt;        expr        min         lq       mean     median         uq        max</span></span>
-<span><span class="co">#&gt;     destiny 28092.6916 28092.6916 28092.6916 28092.6916 28092.6916 28092.6916</span></span>
-<span><span class="co">#&gt;  manifoldsR   592.7372   592.7372   592.7372   592.7372   592.7372   592.7372</span></span>
-<span><span class="co">#&gt;  neval</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span></code></pre></div>
+<span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
+<span><span class="co">#&gt;     destiny 9702.1298 9702.1298 9702.1298 9702.1298 9702.1298 9702.1298     1</span></span>
+<span><span class="co">#&gt;  manifoldsR  196.2598  196.2598  196.2598  196.2598  196.2598  196.2598     1</span></span></code></pre></div>
 </div>
 <p>As elsewhere in <code>manifoldsR</code>, the whole pipeline (kNN, kernel, choosing t, eigendecomposition) stays inside Rust.</p>
 </section><section class="level3"><h4 id="full-operator-vs-landmarks">Full operator vs landmarks<a class="anchor" aria-label="anchor" href="#full-operator-vs-landmarks"></a>
@@ -487,11 +491,15 @@
 <span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span></span>
 <span><span class="op">)</span></span>
-<span><span class="co">#&gt; Unit: seconds</span></span>
-<span><span class="co">#&gt;                expr      min       lq     mean   median       uq      max neval</span></span>
-<span><span class="co">#&gt;       full_operator 1.461624 1.461624 1.461624 1.461624 1.461624 1.461624     1</span></span>
-<span><span class="co">#&gt;  landmarks_spectral 3.247042 3.247042 3.247042 3.247042 3.247042 3.247042     1</span></span>
-<span><span class="co">#&gt;    landmarks_random 1.604621 1.604621 1.604621 1.604621 1.604621 1.604621     1</span></span></code></pre></div>
+<span><span class="co">#&gt; Unit: milliseconds</span></span>
+<span><span class="co">#&gt;                expr       min        lq      mean    median        uq       max</span></span>
+<span><span class="co">#&gt;       full_operator  464.2636  464.2636  464.2636  464.2636  464.2636  464.2636</span></span>
+<span><span class="co">#&gt;  landmarks_spectral 1316.8816 1316.8816 1316.8816 1316.8816 1316.8816 1316.8816</span></span>
+<span><span class="co">#&gt;    landmarks_random  730.2522  730.2522  730.2522  730.2522  730.2522  730.2522</span></span>
+<span><span class="co">#&gt;  neval</span></span>
+<span><span class="co">#&gt;      1</span></span>
+<span><span class="co">#&gt;      1</span></span>
+<span><span class="co">#&gt;      1</span></span></code></pre></div>
 </div>
 <p>The landmark path pays a fixed cost for choosing t on the dense landmark operator, and spectral selection adds to it. The Nystroem extension itself is cheap. Landmarks are there for data where the full operator no longer fits comfortably.</p>
 </section></section></section><script id="quarto-html-after-body" type="application/javascript">

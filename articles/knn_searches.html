@@ -37,6 +37,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/manifoldsR.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="active nav-item dropdown">
@@ -79,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Nearest neighbour searches</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-24</p>
+      <p class="date">2026-11-30</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/knn_searches.qmd" class="external-link"><code>vignettes/knn_searches.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/knn_searches.qmd" class="external-link"><code>vignettes/articles/knn_searches.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -220,6 +221,12 @@
 <p>manifoldsR defaults to <code>kMkNN</code>, but you can play around with the parameters &amp; methods. The package was written with massive scale in mind, but if you are looking at smaller data sets with clear structure and low dimensionality (like in this vignettes), <code>kMkNN</code> does the job (fast). If you have high dimensional data and/or massive amounts of samples, some of the other methods will shine.</p>
 <section class="level3"><h4 id="speed">Speed<a class="anchor" aria-label="anchor" href="#speed"></a>
 </h4>
+<div>
+<blockquote>
+<p><strong>Note</strong></p>
+<p>Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This gives an idea of speed on a decent, but older machine.</p>
+</blockquote>
+</div>
 <p>Let’s just have a look on how the different kNN methods perform on different sizes.</p>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb9"><pre class="downlit sourceCode r">
@@ -288,15 +295,17 @@
 <span>  <span class="op">}</span>,</span>
 <span>  times <span class="op">=</span> <span class="fl">1L</span> <span class="co"># single comparison for speed</span></span>
 <span><span class="op">)</span></span>
+<span><span class="co">#&gt; Warning in microbenchmark::microbenchmark(exhaustive = {: less accurate</span></span>
+<span><span class="co">#&gt; nanosecond times to avoid potential integer overflows</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
 <span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
-<span><span class="co">#&gt;  exhaustive  3.523112  3.523112  3.523112  3.523112  3.523112  3.523112     1</span></span>
-<span><span class="co">#&gt;       kmknn  7.421808  7.421808  7.421808  7.421808  7.421808  7.421808     1</span></span>
-<span><span class="co">#&gt;       annoy 26.348932 26.348932 26.348932 26.348932 26.348932 26.348932     1</span></span>
-<span><span class="co">#&gt;        hnsw 27.735984 27.735984 27.735984 27.735984 27.735984 27.735984     1</span></span>
-<span><span class="co">#&gt;    balltree  3.037835  3.037835  3.037835  3.037835  3.037835  3.037835     1</span></span>
-<span><span class="co">#&gt;   nndescent  5.983470  5.983470  5.983470  5.983470  5.983470  5.983470     1</span></span>
-<span><span class="co">#&gt;         ivf  7.208550  7.208550  7.208550  7.208550  7.208550  7.208550     1</span></span></code></pre></div>
+<span><span class="co">#&gt;  exhaustive  1.471900  1.471900  1.471900  1.471900  1.471900  1.471900     1</span></span>
+<span><span class="co">#&gt;       kmknn 13.231643 13.231643 13.231643 13.231643 13.231643 13.231643     1</span></span>
+<span><span class="co">#&gt;       annoy  7.560851  7.560851  7.560851  7.560851  7.560851  7.560851     1</span></span>
+<span><span class="co">#&gt;        hnsw  8.500366  8.500366  8.500366  8.500366  8.500366  8.500366     1</span></span>
+<span><span class="co">#&gt;    balltree  1.759269  1.759269  1.759269  1.759269  1.759269  1.759269     1</span></span>
+<span><span class="co">#&gt;   nndescent  5.163089  5.163089  5.163089  5.163089  5.163089  5.163089     1</span></span>
+<span><span class="co">#&gt;         ivf 12.535463 12.535463 12.535463 12.535463 12.535463 12.535463     1</span></span></code></pre></div>
 </div>
 <p>On small datasets, the exhaustive search beats everything. We need to build the indices in the other methods, a cost that only makes sense when we have sufficient samples to do this. Otherwise, modern CPUs with SIMD can do the necessary <code>O(N^2)</code> in no time on smaller datasets. What about 50k cells?</p>
 <div class="cell">
@@ -367,14 +376,14 @@
 <span>  times <span class="op">=</span> <span class="fl">1L</span> <span class="co"># single comparison for speed</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
-<span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
-<span><span class="co">#&gt;  exhaustive 2996.0426 2996.0426 2996.0426 2996.0426 2996.0426 2996.0426     1</span></span>
-<span><span class="co">#&gt;       kmknn  453.9378  453.9378  453.9378  453.9378  453.9378  453.9378     1</span></span>
-<span><span class="co">#&gt;       annoy 3118.7027 3118.7027 3118.7027 3118.7027 3118.7027 3118.7027     1</span></span>
-<span><span class="co">#&gt;        hnsw 3206.4852 3206.4852 3206.4852 3206.4852 3206.4852 3206.4852     1</span></span>
-<span><span class="co">#&gt;    balltree  863.7605  863.7605  863.7605  863.7605  863.7605  863.7605     1</span></span>
-<span><span class="co">#&gt;   nndescent  365.1473  365.1473  365.1473  365.1473  365.1473  365.1473     1</span></span>
-<span><span class="co">#&gt;         ivf  480.9379  480.9379  480.9379  480.9379  480.9379  480.9379     1</span></span></code></pre></div>
+<span><span class="co">#&gt;        expr      min       lq     mean   median       uq      max neval</span></span>
+<span><span class="co">#&gt;  exhaustive 528.6729 528.6729 528.6729 528.6729 528.6729 528.6729     1</span></span>
+<span><span class="co">#&gt;       kmknn 140.6889 140.6889 140.6889 140.6889 140.6889 140.6889     1</span></span>
+<span><span class="co">#&gt;       annoy 723.0372 723.0372 723.0372 723.0372 723.0372 723.0372     1</span></span>
+<span><span class="co">#&gt;        hnsw 793.4261 793.4261 793.4261 793.4261 793.4261 793.4261     1</span></span>
+<span><span class="co">#&gt;    balltree 199.9731 199.9731 199.9731 199.9731 199.9731 199.9731     1</span></span>
+<span><span class="co">#&gt;   nndescent 111.8500 111.8500 111.8500 111.8500 111.8500 111.8500     1</span></span>
+<span><span class="co">#&gt;         ivf 173.2884 173.2884 173.2884 173.2884 173.2884 173.2884     1</span></span></code></pre></div>
 </div>
 <p>We start observing the first pattern, that the approximate nearest neighbour searches are faster than the exhaustive search. The delta becomes more pronounced with more samples:</p>
 <div class="cell">
@@ -446,22 +455,14 @@
 <span>  times <span class="op">=</span> <span class="fl">1L</span> <span class="co"># single comparison for speed</span></span>
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt; Unit: milliseconds</span></span>
-<span><span class="co">#&gt;        expr        min         lq       mean     median         uq        max</span></span>
-<span><span class="co">#&gt;  exhaustive 11477.3295 11477.3295 11477.3295 11477.3295 11477.3295 11477.3295</span></span>
-<span><span class="co">#&gt;       kmknn  1301.7965  1301.7965  1301.7965  1301.7965  1301.7965  1301.7965</span></span>
-<span><span class="co">#&gt;       annoy  8599.5734  8599.5734  8599.5734  8599.5734  8599.5734  8599.5734</span></span>
-<span><span class="co">#&gt;        hnsw  8014.4449  8014.4449  8014.4449  8014.4449  8014.4449  8014.4449</span></span>
-<span><span class="co">#&gt;    balltree  3154.6972  3154.6972  3154.6972  3154.6972  3154.6972  3154.6972</span></span>
-<span><span class="co">#&gt;   nndescent   826.2115   826.2115   826.2115   826.2115   826.2115   826.2115</span></span>
-<span><span class="co">#&gt;         ivf  1150.6384  1150.6384  1150.6384  1150.6384  1150.6384  1150.6384</span></span>
-<span><span class="co">#&gt;  neval</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span>
-<span><span class="co">#&gt;      1</span></span></code></pre></div>
+<span><span class="co">#&gt;        expr       min        lq      mean    median        uq       max neval</span></span>
+<span><span class="co">#&gt;  exhaustive 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179 2054.9179     1</span></span>
+<span><span class="co">#&gt;       kmknn  359.9743  359.9743  359.9743  359.9743  359.9743  359.9743     1</span></span>
+<span><span class="co">#&gt;       annoy 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793 1826.3793     1</span></span>
+<span><span class="co">#&gt;        hnsw 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684 2015.1684     1</span></span>
+<span><span class="co">#&gt;    balltree  682.7617  682.7617  682.7617  682.7617  682.7617  682.7617     1</span></span>
+<span><span class="co">#&gt;   nndescent  243.1813  243.1813  243.1813  243.1813  243.1813  243.1813     1</span></span>
+<span><span class="co">#&gt;         ivf  340.3645  340.3645  340.3645  340.3645  340.3645  340.3645     1</span></span></code></pre></div>
 </div>
 </section><section class="level3"><h4 id="precision">Precision<a class="anchor" aria-label="anchor" href="#precision"></a>
 </h4>
@@ -529,7 +530,7 @@
 <tbody>
 <tr class="odd">
 <td style="text-align: left;">hnsw</td>
-<td style="text-align: right;">0.9998</td>
+<td style="text-align: right;">0.9999</td>
 <td style="text-align: right;">1.0000</td>
 </tr>
 <tr class="even">
@@ -549,7 +550,7 @@
 </tr>
 <tr class="odd">
 <td style="text-align: left;">ivf</td>
-<td style="text-align: right;">0.9976</td>
+<td style="text-align: right;">0.9965</td>
 <td style="text-align: right;">1.0001</td>
 </tr>
 <tr class="even">

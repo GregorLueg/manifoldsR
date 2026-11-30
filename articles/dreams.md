@@ -187,8 +187,8 @@ lapply(embeddings, \(embd) {
 #>    method global local
 #>    <char>  <num> <num>
 #> 1:    PCA  0.896 0.061
-#> 2:   tSNE  0.512 0.229
-#> 3: DREAMS  0.880 0.190
+#> 2:   tSNE  0.501 0.228
+#> 3: DREAMS  0.881 0.191
 ```
 
 The numbers say the same thing. DREAMS matches PCA on the global score
@@ -224,10 +224,10 @@ lapply(lambda_sweep, \(embd) {
   .[, lapply(.SD, round, 3), by = lambda]
 #>           lambda global local
 #>           <char>  <num> <num>
-#> 1: lambda = 0.00  0.413 0.229
-#> 2: lambda = 0.05  0.804 0.221
-#> 3: lambda = 0.15  0.880 0.190
-#> 4: lambda = 0.50  0.912 0.136
+#> 1: lambda = 0.00  0.379 0.231
+#> 2: lambda = 0.05  0.800 0.222
+#> 3: lambda = 0.15  0.881 0.191
+#> 4: lambda = 0.50  0.903 0.134
 #> 5: lambda = 1.00  0.896 0.061
 ```
 

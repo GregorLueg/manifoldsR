@@ -37,6 +37,7 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
+<li class="nav-item"><a class="nav-link" href="../articles/manifoldsR.html">Get started</a></li>
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="../news/index.html">Changelog</a></li>
 <li class="active nav-item dropdown">
@@ -79,9 +80,9 @@
       <img src="../logo.png" class="logo" alt=""><h1>Density-preserving embeddings</h1>
 
       <p class="author">Gregor Lueg</p>
-      <p class="date">2026-11-24</p>
+      <p class="date">2026-11-30</p>
 
-      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/density_preserving.qmd" class="external-link"><code>vignettes/density_preserving.qmd</code></a></small>
+      <small class="dont-index">Source: <a href="https://github.com/GregorLueg/manifoldsR/blob/main/vignettes/articles/density_preserving.qmd" class="external-link"><code>vignettes/articles/density_preserving.qmd</code></a></small>
       <div class="d-none name"><code></code></div>
     </div>
 
@@ -234,8 +235,8 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     method   rho</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    UMAP 0.003</span></span>
-<span><span class="co">#&gt; 2: densMAP 0.927</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:    UMAP 0.012</span></span>
+<span><span class="co">#&gt; 2: densMAP 0.925</span></span></code></pre></div>
 </div>
 <p>Set <code>lambda = 0</code> and you are back to plain UMAP, which is a handy sanity check and also the cheapest way to A/B the thing:</p>
 <div class="cell">
@@ -310,8 +311,8 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     method   rho</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:   t-SNE 0.083</span></span>
-<span><span class="co">#&gt; 2: den-SNE 0.589</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:   t-SNE 0.075</span></span>
+<span><span class="co">#&gt; 2: den-SNE 0.591</span></span></code></pre></div>
 </div>
 <p>t-SNE starts from a marginally better place than UMAP, since the exaggeration schedule leaves a little size variation intact, but it is still close to nothing. den-SNE pulls well clear of it, though it does not reach densMAP. That gap is real and expected: the default <code>lambda</code> is four times smaller, and the t-SNE repulsion fights the density term harder.</p>
 <p><strong>Note:</strong> den-SNE inherits every t-SNE constraint. Two dimensions only, and if you hand it a pre-computed kNN graph the <code>k</code> has to exceed the perplexity. It also takes the same <code>approx_type</code> options, including the quick-and-dirty Barnes-Hut (<code>"bh_qd"</code>) if you want it faster.</p>
@@ -392,8 +393,8 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;     method   rho</span></span>
 <span><span class="co">#&gt;     &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    UMAP 0.193</span></span>
-<span><span class="co">#&gt; 2: densMAP 0.784</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:    UMAP 0.194</span></span>
+<span><span class="co">#&gt; 2: densMAP 0.789</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h3 id="using-pre-computed-knn-graphs">Using pre-computed kNN graphs<a class="anchor" aria-label="anchor" href="#using-pre-computed-knn-graphs"></a>
 </h3>
@@ -429,8 +430,8 @@
 <span><span class="op">)</span></span>
 <span><span class="co">#&gt;           method   rho</span></span>
 <span><span class="co">#&gt;           &lt;char&gt; &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1: densMAP (kNN) 0.924</span></span>
-<span><span class="co">#&gt; 2: den-SNE (kNN) 0.742</span></span></code></pre></div>
+<span><span class="co">#&gt; 1: densMAP (kNN) 0.926</span></span>
+<span><span class="co">#&gt; 2: den-SNE (kNN) 0.747</span></span></code></pre></div>
 </div>
 </section><section class="level2"><h3 id="tuning-lambda">Tuning lambda<a class="anchor" aria-label="anchor" href="#tuning-lambda"></a>
 </h3>
@@ -501,11 +502,11 @@
 <span><span class="va">lambda_sweep</span></span>
 <span><span class="co">#&gt;    lambda   rho separation</span></span>
 <span><span class="co">#&gt;     &lt;num&gt; &lt;num&gt;      &lt;num&gt;</span></span>
-<span><span class="co">#&gt; 1:    0.0 0.019      13.67</span></span>
-<span><span class="co">#&gt; 2:    0.5 0.920      25.54</span></span>
-<span><span class="co">#&gt; 3:    2.0 0.936      25.41</span></span>
-<span><span class="co">#&gt; 4:    5.0 0.940      22.89</span></span>
-<span><span class="co">#&gt; 5:   10.0 0.946      19.88</span></span></code></pre></div>
+<span><span class="co">#&gt; 1:    0.0 0.033      15.28</span></span>
+<span><span class="co">#&gt; 2:    0.5 0.923      27.08</span></span>
+<span><span class="co">#&gt; 3:    2.0 0.935      27.50</span></span>
+<span><span class="co">#&gt; 4:    5.0 0.938      25.06</span></span>
+<span><span class="co">#&gt; 5:   10.0 0.942      21.47</span></span></code></pre></div>
 </div>
 <div class="cell">
 <div class="sourceCode cell-code" id="cb21"><pre class="downlit sourceCode r">
