@@ -442,6 +442,11 @@ at that setting is a space-filling layout. If you observe this set
 
 ## Benchmarks
 
+::: {.callout-note}
+Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This
+gives an idea of speed on a decent, but older machine.
+:::
+
 Let's compare the BH implementation in `manifoldsR` against `Rtsne` (the most
 widely used t-SNE implementation in R, itself a wrapper around the C++ BH
 t-SNE code). The `tsne` package (pure R, naive `O(N^2)` implementation) is

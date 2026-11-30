@@ -134,6 +134,11 @@ data and/or massive amounts of samples, some of the other methods will shine.
 
 ### Speed
 
+::: {.callout-note}
+Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This
+gives an idea of speed on a decent, but older machine.
+:::
+
 Let's just have a look on how the different kNN methods perform on different
 sizes.
 

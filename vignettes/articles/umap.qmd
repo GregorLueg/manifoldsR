@@ -487,6 +487,11 @@ pick it when you want results that line up with current umap-learn.
 
 ## Benchmarks
 
+::: {.callout-note}
+Vignettes were built locally on a MacBook Pro M1 Max, not on GH runners. This
+gives an idea of speed on a decent, but older machine.
+:::
+
 How does this compare against other UMAP implementations? Let's do a
 benchmark:
 
